@@ -1,0 +1,164 @@
+\chapter{Research Methodology}
+
+\section{Methodology Steps}
+
+The proposed vehicle detection system follows a structured pipeline to accurately detect and classify vehicles using the YOLO model. The methodology consists of multiple stages, starting from input acquisition to final detection output.
+
+\subsection{Input Image/Video Acquisition}
+
+The system begins by capturing input data in the form of images or video streams from cameras or datasets. These inputs may include real-time traffic footage or pre-recorded videos.
+
+\subsection{Data Input and Frame Extraction}
+
+For video inputs, frames are extracted at regular intervals to enable efficient processing. Each frame is treated as an individual image for detection purposes.
+
+\subsection{Image Preprocessing}
+
+The input images are preprocessed to improve detection performance. This includes resizing images to a fixed dimension, normalization of pixel values, and noise reduction.
+
+\subsection{Data Augmentation}
+
+To enhance model robustness, data augmentation techniques such as rotation, flipping, scaling, and brightness adjustment are applied. These techniques help the model generalize better across varying environmental conditions.
+
+\subsection{Feature Extraction using CNN}
+
+The YOLO model uses deep convolutional neural networks (CNNs) to automatically extract important features such as edges, textures, and object shapes from the input images.
+
+\subsection{Object Detection using YOLO}
+
+The YOLO algorithm processes the entire image in a single forward pass and predicts bounding boxes along with class probabilities. It detects multiple vehicles simultaneously with high accuracy.
+
+\subsection{Bounding Box Prediction}
+
+The model predicts bounding boxes around detected vehicles along with confidence scores indicating detection reliability.
+
+\subsection{Non-Maximum Suppression (NMS)}
+
+Non-Maximum Suppression is applied to eliminate redundant and overlapping bounding boxes, ensuring that only the most accurate detections are retained.
+
+\subsection{Vehicle Classification}
+
+Detected objects are classified into categories such as car, bus, truck, and motorcycle based on learned features.
+
+\subsection{Final Detection Output}
+
+The final output consists of labeled images or video frames with bounding boxes drawn around detected vehicles, along with class labels and confidence scores.
+
+\section{Algorithms Used}
+
+The proposed system utilizes advanced deep learning algorithms and supporting techniques to achieve efficient vehicle detection.
+
+\subsection{YOLO (You Only Look Once)}
+
+YOLO is a real-time object detection algorithm that divides the input image into a grid and predicts bounding boxes and class probabilities simultaneously. It is highly efficient due to its single-stage detection approach.
+
+\subsection{Convolutional Neural Networks (CNN)}
+
+CNNs are used within the YOLO architecture to extract hierarchical features from images. They play a crucial role in identifying patterns and distinguishing different vehicle types.
+
+\subsection{Non-Maximum Suppression (NMS)}
+
+NMS is used to remove duplicate detections by selecting the bounding box with the highest confidence score and suppressing others that overlap significantly.
+
+\subsection{Intersection over Union (IoU)}
+
+IoU is used to evaluate the accuracy of predicted bounding boxes by measuring the overlap between predicted and ground truth boxes.
+
+\section{System Design}
+
+The system is designed using a modular and scalable architecture to ensure efficient processing and easy integration with real-world applications.
+
+
+\subsection{Class Diagram}
+
+The class diagram represents the structure of the system, including classes such as ImageInput, YOLOModel, DetectionProcessor, and OutputDisplay. It shows relationships between system components and their responsibilities.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{image2.png}
+    \caption{class diagram}
+    \label{fig:placeholder}
+\end{figure}
+\FloatBarrier
+
+
+
+
+
+
+\subsection{Use Case Diagram}
+\FloatBarrier
+
+The use case diagram illustrates interactions between the user and the system. Key use cases include uploading input, processing data, detecting vehicles, and viewing results.
+
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{YOLO वाहन पहचान प्रणाली __.png}
+        \caption{Use Case Diagram}
+    \label{fig:placeholder}
+\end{figure}
+\FloatBarrier
+
+\subsection{Sequence Diagram}
+
+The sequence diagram describes the step-by-step interaction between system components during the detection process, from input acquisition to output generation.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{image 3.png}
+    \caption{Sequence Diagram}
+    \label{fig:placeholder}
+\end{figure}
+\FloatBarrier
+
+\subsection{Data Flow Diagram}
+
+The data flow diagram (DFD) represents how data moves through the system. It includes stages such as input, preprocessing, detection, and output visualization.
+
+\section{Modules Used}
+
+The system is divided into several functional modules to improve maintainability and scalability.
+
+\subsection{Input Handling Module}
+
+This module is responsible for capturing and managing input data, including images and video streams from various sources.
+
+\subsection{Preprocessing Module}
+
+This module performs image preprocessing tasks such as resizing, normalization, and noise reduction to prepare data for detection.
+
+\subsection{YOLO Detection Module}
+
+The core module of the system, responsible for running the YOLO model to detect vehicles and generate bounding boxes and class labels.
+
+\subsection{Post-Processing Module}
+
+This module applies techniques such as Non-Maximum Suppression to refine detection results and remove redundant bounding boxes.
+
+\subsection{Visualization Module}
+
+This module displays the detection results by drawing bounding boxes and labels on images or video frames.
+
+\subsection{Performance Optimization Module}
+
+This module ensures efficient system performance through GPU utilization, batch processing, and optimization techniques for real-time detection.
+
+\begin{table}[h!]
+\centering
+\caption{System Modules Description}
+\begin{tabular}{|c|p{5cm}|p{7cm}|}
+\hline
+\textbf{Module} & \textbf{Name} & \textbf{Functionality} \\
+\hline
+1 & Input Handling Module & Manages input images and video streams. \\
+\hline
+2 & Preprocessing Module & Performs resizing, normalization, and enhancement. \\
+\hline
+3 & YOLO Detection Module & Detects vehicles and generates bounding boxes. \\
+\hline
+4 & Post-Processing Module & Applies NMS to refine detections. \\
+\hline
+5 & Visualization Module & Displays output with bounding boxes and labels. \\
+\hline
+6 & Performance Optimization Module & Enhances speed using GPU and optimizations. \\
+\hline
+\end{tabular}
+\end{table}

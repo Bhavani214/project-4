@@ -1,0 +1,25 @@
+\documentclass[12pt,a4paper]{anuthesis}
+\usepackage{fontspec}    % for XeLaTeX
+\usepackage{graphicx}    % for images
+
+
+
+\input{format}
+%% File to be included while running latex.
+\includeonly{chapter1,chapter2,chapter3,chapter4,chapter5,chapter6}
+
+\begin{document}
+%% Front page of thesis
+\input{frontpage}
+\pagenumbering{arabic} \setcounter{page}{1}
+\input{nomen}
+\include{chapter1} % Introduction
+\include{chapter2} % Literature Review
+\include{chapter3} % Proposed Methods
+\include{chapter4} % Research Methodology
+\include{chapter5} % Results & Discussions
+\include{chapter6} % Conclusions
+\bibliographystyle{IEEEtran}
+\addcontentsline{toc}{chapter}{\numberline{}Bibliography}
+\bibliography{prjref}
+\end{document}

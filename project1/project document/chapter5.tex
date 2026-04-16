@@ -1,0 +1,225 @@
+
+\chapter{Implementation and Testing}
+
+\section{Technology Stack}
+
+The implementation of the vehicle detection system is carried out using a combination of modern programming languages, frameworks, and tools. Python is used as the primary programming language due to its extensive support for machine learning and computer vision libraries.
+
+The YOLO (You Only Look Once) model is implemented using deep learning frameworks such as PyTorch. OpenCV is used for image and video processing, including frame extraction and visualization. Additional libraries such as NumPy and Matplotlib are used for numerical operations and result analysis.
+
+The system is developed and tested using platforms such as Jupyter Notebook or Visual Studio Code, and GPU acceleration is utilized where available to improve performance.
+
+\section{Source Code Implementation}
+
+The system is divided into several modules, each responsible for a specific functionality in the vehicle detection pipeline.
+\section{Source Code Implementation with Module Explanation}
+
+The vehicle detection system is implemented using Python and the YOLO model. The system is divided into multiple modules, each responsible for a specific task.
+
+\subsection{Application Initialization}
+
+\lstset{
+    breaklines=true,
+}
+
+\begin{lstlisting}
+
+import tkinter as tk
+from tkinter import filedialog, messagebox
+from PIL import Image, ImageTk
+import cv2
+from ultralytics import YOLO
+import threading
+import os
+
+# �� Your specific model path
+model = YOLO(r"C:\Users\prudh\OneDrive\Desktop\final\yolov5xu.pt")
+
+class YOLOApp:
+    def __init__(self, root):
+        self.root = root
+        self.model = YOLO("yolov5xu.pt")
+
+    def detect(self, img):
+        results = model.predict("image.jpg", show=True)
+        print(results)
+
+        self.root.geometry("1100x600")
+        self.root.minsize(800, 400)
+
+        self.current_image_path = None
+        self.btn_detect = None
+
+        # �� Load YOLO Model
+        try:
+            if not os.path.exists(MODEL_PATH):
+                raise FileNotFoundError(f"Model not found at:\n{MODEL_PATH}\nPlease verify the path.")
+            self.model = YOLO(MODEL_PATH)
+            print("✅ Model loaded successfully.")
+        except Exception as e:
+            messagebox.showerror("Model Error", str(e))
+            self.root.destroy()
+            return
+
+        self.setup_ui()
+        self.status = tk.Label(self.root, text="Ready. Click 'Select Image' to begin.", bd=1, relief=tk.SUNKEN, anchor=tk.W)
+        self.status.pack(side=tk.BOTTOM, fill=tk.X)
+
+    def setup_ui(self):
+        # Top Control Bar
+        top_frame = tk.Frame(self.root)
+        top_frame.pack(pady=8)
+
+        self.btn_select = tk.Button(top_frame, text="�� Select Image", command=self.select_image, font=("Segoe UI", 12, "bold"))
+        self.btn_select.pack(side=tk.LEFT, padx=5)
+
+        self.btn_detect = tk.Button(top_frame, text="�� Detect", command=self.start_detection, font=("Segoe UI", 12, "bold"), state=tk.DISABLED)
+        self.btn_detect.pack(side=tk.LEFT, padx=5)
+
+        # Main Display Area
+        main_frame = tk.Frame(self.root)
+        main_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
+
+        # Left: Original Image
+        left_frame = tk.LabelFrame(main_frame, text="�� Original Input", font=("Segoe UI", 11))
+        left_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5)
+        self.lbl_original = tk.Label(left_frame, bg="#e0e0e0", text="No image loaded")
+        self.lbl_original.pack(fill=tk.BOTH, expand=True)
+
+        # Right: Detection Output
+        right_frame = tk.LabelFrame(main_frame, text="�� Detection Result", font=("Segoe UI", 11))
+        right_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5)
+        self.lbl_detected = tk.Label(right_frame, bg="#e0e0e0", text="Click 'Detect' to see results")
+        self.lbl_detected.pack(fill=tk.BOTH, expand=True)
+
+    def select_image(self):
+        file_path = filedialog.askopenfilename(
+            title="Select an Image",
+            filetypes=[("Image Files", "*.jpg *.jpeg *.png *.bmp *.tiff *.webp")]
+        )
+        if file_path:
+            self.current_image_path = file_path
+            self.update_status("��️ Image loaded. Click 'Detect' to run YOLO.")
+            self.display_image(self.lbl_original, file_path)
+            
+            # Clear previous detection
+            self.lbl_detected.config(image="", text="Click 'Detect' to see results")
+            # Enable Detect button
+            self.btn_detect.config(state=tk.NORMAL)
+
+    def start_detection(self):
+        if not self.current_image_path:
+            messagebox.showwarning("No Image", "Please select an image first.")
+            return
+
+        # Disable button during processing
+        self.btn_detect.config(state=tk.DISABLED)
+        self.update_status("�� Running inference... Please wait.")
+        threading.Thread(target=self.run_detection, args=(self.current_image_path,), daemon=True).start()
+
+    def run_detection(self, file_path):
+        try:
+            results = self.model(source=file_path, conf=0.25, verbose=False)
+            
+            if results and len(results) > 0:
+                res_img_bgr = results[0].plot()
+                res_img_rgb = cv2.cvtColor(res_img_bgr, cv2.COLOR_BGR2RGB)
+                res_pil = Image.fromarray(res_img_rgb)
+                
+                self.root.after(0, lambda: self.display_image(self.lbl_detected, pil_img=res_pil))
+                self.root.after(0, lambda: self.update_status("✅ Detection complete!"))
+            else:
+                self.root.after(0, lambda: self.update_status("⚠️ No objects detected."))
+        except Exception as e:
+            self.root.after(0, lambda: messagebox.showerror("Detection Error", str(e)))
+        finally:
+            # Re-enable button regardless of outcome
+            self.root.after(0, lambda: self.btn_detect.config(state=tk.NORMAL))
+
+    def display_image(self, label, file_path=None, pil_img=None):
+        try:
+            img = Image.open(file_path) if pil_img is None else pil_img.copy()
+            img_resized = self.resize_to_fit(img, max_w=600, max_h=450)
+            self.current_ref = ImageTk.PhotoImage(img_resized)
+            label.config(image=self.current_ref, text="")
+        except Exception as e:
+            self.root.after(0, lambda: messagebox.showerror("Image Error", str(e)))
+
+    def resize_to_fit(self, img, max_w=600, max_h=450):
+        w, h = img.size
+        if w > max_w or h > max_h:
+            ratio = min(max_w / w, max_h / h)
+            return img.resize((int(w * ratio), int(h * ratio)), Image.LANCZOS)
+        return img
+
+    def update_status(self, text):
+        self.status.config(text=text)
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = YOLOApp(root)
+    root.mainloop()
+
+\end{lstlisting}
+
+
+\subsection{Application Initialization}
+
+This module initializes the system environment, loads the pre-trained YOLO model, and configures necessary parameters such as input size, confidence threshold, and device selection (CPU/GPU).
+
+\subsection{Input Handling Module}
+
+This module is responsible for capturing input data in the form of images or video streams. It supports both real-time camera input and pre-recorded video files.
+
+\subsection{Image Preprocessing Module}
+
+The preprocessing module performs operations such as resizing images, normalization, and noise reduction. These steps ensure that the input data is in the correct format for the YOLO model.
+
+\subsection{YOLO Detection Module}
+
+This is the core module of the system. It processes the input images using the YOLO model to detect vehicles. The model predicts bounding boxes, confidence scores, and class labels for each detected object.
+
+\subsection{Post-Processing Module}
+
+This module refines detection results by applying Non-Maximum Suppression (NMS) to remove duplicate bounding boxes. It ensures that only the most accurate detections are retained.
+
+\subsection{Visualization Module}
+
+The visualization module displays the output by drawing bounding boxes and labels on the detected vehicles. It also shows confidence scores for each detection.
+
+\subsection{Output Storage Module}
+
+This module stores the processed images or video results for future reference and analysis. Outputs can be saved in various formats such as images or video files.
+
+\section{Testing}
+
+Testing is performed to ensure the accuracy, efficiency, and reliability of the vehicle detection system.
+
+\subsection{Unit Testing}
+
+Unit testing is conducted on individual modules such as preprocessing, detection, and post-processing to verify their correctness independently.
+\FloatBarrier
+\subsection{Integration Testing}
+
+Integration testing ensures that all modules work together seamlessly. It verifies the interaction between input handling, detection, and output modules.
+
+\subsection{System Testing}
+System testing evaluates the complete system performance using real-world datasets and video streams. It checks for detection accuracy, speed, and robustness under different conditions.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{project document/images/output1.png}
+    \caption{result}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{project document/images/output2.jpg}
+    \caption{result}
+    \label{fig:placeholder}
+\end{figure}
+
+\FloatBarrier
+\subsection{User Acceptance Testing (UAT)}
+
+User Acceptance Testing is performed to validate whether the system meets user requirements. The system is tested in real-time scenarios to ensure usability and effectiveness.
+

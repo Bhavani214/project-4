@@ -1,0 +1,110 @@
+\setcounter{equation}{0}
+
+\chapter{Introduction}
+
+\section{Problem Statement}
+\ The rapid increase in the number of vehicles on roads has made manual
+traffic monitoring inefficient, time-consuming, and prone to human error.
+Conventional surveillance systems often fail to provide consistent and
+accurate vehicle detection under real-world conditions such as poor
+illumination, occlusion, background clutter, and varying object scales.
+These limitations affect critical applications including traffic density
+estimation, congestion control, and road safety monitoring.
+Toaddressthisissue, thereisaneedforanautomatedandrobustdetection
+approach that can identify and localize multiple vehicles in real time. The
+problem considered in this project is to design and develop a vehicle
+detection system using the YOLO (You Only Look Once) deep learning
+model that achieves high detection accuracy with low computational delay,
+making it suitable for practical intelligent transportation and surveillance
+applications.
+
+\section{Problem Description}
+\ Vehicle detection is a core task in intelligent transportation systems,
+where the objective is to automatically identify and localize vehicles
+from visual data captured by surveillance cameras, roadside cameras, or
+onboard devices. In practical scenarios, the detection system must process
+continuous image frames and detect multiple vehicles of different categories
+with sufficient accuracy and speed.
+Traditional approaches based on handcrafted features and background
+subtraction are sensitive to environmental changes and often fail when
+scenes include dynamic backgrounds, shadows, occlusions, or dense traffic.
+In contrast, deep learning-based object detection models can learn robust
+visual representations directly from data, making them more suitable for
+complex road environments.
+In this project, the YOLO model is considered to address these challenges
+through single-stage detection, where localization and classification are
+performed simultaneously. The problem involves preparing suitable traffic
+data, configuring the detection pipeline, and evaluating model performance
+under different scene conditions. The system is expected to detect vehicles
+reliably while maintaining low inference time, so that it can be used in
+real-time applications such as traffic monitoring, vehicle counting, and
+congestion analysis
+
+\section{Significance of the Problem}
+Vehicle detection plays a vital role in modern intelligent transportation
+systems, where timely and accurate road-level insights are required for
+1.3 Significance of the Problem
+3
+planning, control, and safety. As vehicle density increases in urban
+and semi-urban areas, manual monitoring becomes impractical and cannot
+provide continuous, real-time analysis. An automated detection framework
+is therefore essential for reliable traffic observation and decision support.
+The significance of this problem lies in its direct impact on multiple
+public and operational domains. Accurate vehicle detection enables traffic
+flow analysis, congestion estimation, adaptive signal control, and data
+driven infrastructure planning. It also supports enforcement and surveillance
+applications by helping authorities monitor traffic violations, unusual
+movement patterns, and bottleneck regions more effectively.
+From a technical perspective, real-world road scenes are highly dynamic
+due to changes in illumination, weather, scale, occlusion, and camera
+viewpoint. Solving this problem using a robust deep learning approach such
+as YOLO demonstrates ho wcomputer vision can betranslated into practical
+systems that combine detection accuracy with computational efficiency.
+For this project, the significance also extends to academic and
+implementation value. Developing a YOLO-based vehicle detection
+pipeline provides hands-on understanding of data preparation, model
+training, evaluation metrics, and deployment considerations. The outcomes
+can be further extended to advanced applications such as vehicle counting,
+multi-object tracking, smart city analytics, and edge-based real-time traffic
+monitoring
+
+\section{Challenges in Solving the Problem}
+ 
+Vehicle detection is difficult because road scenes change frequently.
+Lighting conditions such as sunlight, shadows, rain, and night-time visibility
+can reduce model accuracy. Occlusion is another common issue, where
+vehicles overlap each other and become hard to detect clearly.
+Another challenge is maintaining both speed and accuracy for real-time
+use. If the model is very accurate, it may become slow; if it is very fast,
+it may miss some vehicles. Good training data with enough variation is
+therefore important for reliable performance
+
+
+\section{Assumptions and Limitations of the Work}
+The assumptions and limitations of this work are i) Input data consists of
+road-scene images or video frames with visible vehicles captured under
+normal traffic conditions. ii) The model is trained to detect common vehicle
+classes such as car, bus, truck, and two-wheeler. iii) Camera viewpoints
+are assumed to be reasonably stable; extreme camera shake or severe
+blur may reduce detection quality. iv) The system focuses on vehicle
+detection only and does not perform number plate recognition or driver
+identification. v) Detection performance may decrease in extreme weather
+or very low-light conditions due to limited training examples. vi) Real
+time performance depends on hardware resources; lower-end devices may
+produce slower inference. vii) The model accuracy is influenced by dataset
+quality, annotation correctness, and class balance.
+
+
+
+\section{Organization of the Thesis}
+This thesis is organized into six chapters. Chapter 1 introduces the problem,
+project motivation, significance, challenges, and key assumptions. Chapter
+2 presents a review of related work in vehicle detection and object detection
+methods, with emphasis on deep learning-based approaches.
+Chapter 3 presents the proposed YOLO-based vehicle detection
+framework and overall system design. Chapter4 describes the methodology,
+including dataset preparation, model training, and evaluation criteria.
+Chapter 5 discusses experimental results with performance analysis
+on accuracy and inference speed. Chapter 6 concludes the thesis and
+outlines future enhancements such as tracking support and edge deployment
+optimization.

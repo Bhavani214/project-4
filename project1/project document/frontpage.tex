@@ -1,0 +1,241 @@
+\pagenumbering{roman}
+
+\setcounter{page}{1}
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\fontsize{22pt}{27pt}\selectfont { { Vehicle Detection  Using YOLO Model\\}}}
+ \vspace*{1.5cm}
+Submitted in Partial fulfilment of the requirements  \\
+of the degree of \\
+B.Tech. \\
+by \\
+P.Bala Koti Bhavani Vara Prasad (L23AIT541) \\
+M.Nani(Y22AIT471) \\
+J.Kiran Kumar(L23AIT535) \\
+V.V Syam (Y21AIT518) \\
+\vspace*{1.5cm}
+Supervisor: \\
+Mrs.P.Surekha \\
+\vspace*{1.5cm}
+
+\includegraphics[scale=0.75]{images/beclogo.png}\\
+\vspace*{1.5cm}
+Department of Information Technology \\
+Bapatla Engineering College, Bapatla\\
+2025-26
+\end{center}
+\pagenumbering{roman}
+
+\setcounter{page}{1}
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\fontsize{22pt}{27pt}\selectfont { { Vehicle Detection  Using YOLO Model\\}}}
+ \vspace*{1.5cm}
+Submitted in Partial fulfilment of the requirements  \\
+of the degree of \\
+B.Tech. \\
+by \\
+P.Bala Koti Bhavani Vara Prasad (L23AIT541) \\
+M.Nani(Y22AIT471) \\
+J.Kiran Kumar(L23AIT535) \\
+V.V Syam (Y21AIT518) \\
+\vspace*{1.5cm}
+Supervisor: \\
+Mrs.P.Surekha \\
+\vspace*{1.5cm}
+
+\includegraphics[scale=0.75]{images/beclogo.png}\\
+\vspace*{1.5cm}
+Department of Information Technology \\
+Bapatla Engineering College, Bapatla\\
+2025-26
+\end{center}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+ \vspace*{2cm}
+  \textit{\LARGE {Dedicated to}}\\
+
+ \emph{\textbf{Our Beloved Parents
+whose unwavering support, sacrifices, and encouragement made this journey possible,}}\\
+ \emph{\textbf{my parents}}\\
+ \emph{\textbf{and}}\\
+ \emph{\textbf{my well-wishers}}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%          The declaration page         %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{\numberline{}Declaration} \large I
+hereby declare that the entire thesis work entitled,
+\textbf{"Vechile Detection  Using YOLO Model"} 
+submitted to the Department of Information Technology, Bapatla Engineering College, in partial fulfilment of
+the requirement for the award of the degree of Bachelor of Technology
+is a genuine record of my own work carried out under the
+supervision of \textbf{Mrs.P.Surekha}. I
+further declare that the thesis either in part or full, has not been
+submitted earlier by me or others for the award of any degree in any
+University. \vspace*{2cm}
+\begin{flushright} {\large \textbf{Bhavani Vara Prasad}}\\Dept. of Information Technology\\[-2mm]Bapatla Engineering College\\[-2mm]Bapatla\\[-2mm]A.P-India\end{flushright}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%          Certificate        %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{center}
+\renewcommand{\baselinestretch}{1.5}
+\Large{\underline{CERTIFICATE}}\\
+\end{center}
+This is to certify that the present dissertation work entitled,
+\textbf{"Vechile Detection Using YOLO Model"} submitted by 
+\textbf{Prudhvi Bala Koti Bhavani Vara Prasad} for the
+award of the Degree of Bachelor of Technology in Information Technology to the Bapatla Engineering College is
+a record of genuine research work actually carried out under my
+supervision in the Information Technology department of
+Bapatla Engineering College. The results embodied in this dissertation have not
+been submitted for any other degree or diploma. \vspace{2mm}
+\begin{table}[!h]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r}
+  \\[5mm]Date:& \\
+  Bapatla &\\
+\end{tabular*}
+\end{table}
+
+\vspace*{\fill}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    \textbf{(Mrs.P.Surekha)} \\
+    \quad \textbf{Project Guide}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    \textbf{(Mrs. P. Surekha)} \\
+    \textbf{Project Coordinator}
+\end{minipage}
+
+\vspace{3cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    \textbf{(Dr. N. Sivaram Prasad)} \\
+    \quad \textbf{HOD, IT Department}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    \textbf{Signature of External Examiner}
+\end{minipage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%     The acknowledgements page         %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{\numberline{}Acknowledgements} 
+\ We are profoundly grateful to \textbf{Mrs.P.Surekha} for his expert guidance
+and continuous encouragement throughout to see that this project rights its
+target since its commencement to its completion.
+
+We would like to express deepest appreciation towards \textbf{Dr. B. Srinivasa
+Rao}, Principal, Bapatla Engineering College,\textbf{ Dr. N. Sivaram Prasad},
+Head of Department of Information Technology and\textbf{ Mrs. P. Surekha},
+Project Coordinator whose valuable guidance supported us in completing
+this project.
+
+At last we must express our sincere heartfelt gratitude to all the staff
+members of Information Technology Department who helped us directly or
+indirectly during this course of work.
+
+%\\
+%\\
+%\\
+%\\
+%\\
+%\\
+%\\
+%This thesis was typeset with \LaTeX\footnote{\LaTeX is a document
+%preparation system developed by Leslie Lamport as an extension of
+%Donald Knuth's \TeX\; typesetting system.} by the author
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%           The abstract page         %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{\numberline{}Abstract}
+
+\ This project presents a real-time vehicle detection system using the
+YOLO (You Only Look Once) deep learning model. The main objective
+is to accurately detect and localize vehicles in road-scene images and
+video streams while maintaining inference speed suitable for real-world
+deployment.
+
+The proposed methodology includes data collection, preprocessing, and
+model development. Input images are normalized and resized, and the
+detector is configured to recognize common road vehicles such as cars,
+buses, trucks, and two-wheelers. The YOLO architecture is selected because
+it performs localization and classification in a single forward pass, making
+it highly effective for time-sensitive applications.
+
+The system is evaluated using widely accepted performance metrics
+including precision, recall, F1-score, mean Average Precision (mAP), and
+inference time per frame. Experimental observations indicate that the model
+achieves a strong trade-off between detection accuracy and computational
+efficiency.
+
+It performs reliably in scenes with moderate variation in
+illumination, background complexity, and object scale.
+The developed model demonstrates the practical relevance of deep
+learning in intelligent transportation systems. It can be integrated into traffic
+monitoring, smart surveillance, vehicle counting, and congestion analysis
+modules. Future improvements may include multi-object tracking, night
+time detection enhancement, and deployment optimization for edge devices
+to support continuous real-time monitoring.   
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%    tableofcontents, listoffigures and listoftables       %%%%%%%%%
+%%%%%%%%        Command if you do not have  them                  %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\normalsize
+%\renewcommand{\baselinestretch}{1}
+\renewcommand{\contentsname}{Table of Contents}\tableofcontents\clearpage
+\addcontentsline{toc}{chapter}{\numberline{}List of Figures} 
+\listoffigures\clearpage
+\addcontentsline{toc}{chapter}{\numberline{}List of Tables}
+\listoftables \clearpage
+\addcontentsline{toc}{chapter}{\numberline{}Nomenclature}
+\printnomenclature \clearpage
+%\renewcommand{\baselinestretch}{1.5}
+%\large
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   END OF FRONT PAGE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\chaptermark}[1]{\markright{\chaptername\ \thechapter.\ #1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}{}}
+\lhead[\fancyplain{}{}]%
+      {\fancyplain{}{\bfseries\rightmark}}
+\chead[\fancyplain{}{}]%
+      {\fancyplain{}{}}
+\rhead[\fancyplain{}{}]%
+      {\fancyplain{}{\bfseries\thepage}}
+\lfoot[\fancyplain{}{}]%
+      {\fancyplain{}{}}
+\cfoot[\fancyplain{}{}]%
+      {\fancyplain{}{}}
+\rfoot[\fancyplain{}{}]%
+      {\fancyplain{}{}}%\bfseries\today}}
+\renewcommand{\headrulewidth}{0.5pt}
