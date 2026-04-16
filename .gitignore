@@ -1,1 +1,12 @@
 weights/weights/*.pt 
+# YOLO weights
+*.pt
+
+# training runs
+runs/
+runs/**
+
+# videos/images (optional cleanup)
+*.mp4
+*.avi
+
