@@ -1,0 +1,3 @@
+
+pip install -r requirements.txt
+python detect_vehicles.py --source "Pias--93-_jpg.rf.3e366c369c058a18d6f2f3b7baf614c9.jpg" --weights yolov8m.pt
